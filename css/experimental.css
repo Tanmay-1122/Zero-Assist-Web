@@ -1,0 +1,128 @@
+/* ============================================================
+   ZERO-ASSIST — EXPERIMENTAL
+   Part 10: Honest progress · dimmed cards · progress bars
+   ============================================================ */
+
+.experimental { background: var(--bg-base); }
+.experimental-header .section-subtitle { max-width: 520px; }
+
+.experimental-note {
+  margin-top: 40px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.experimental-note span { color: var(--accent-dim); }
+
+.experimental-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--grid-gap);
+}
+
+/* Experimental cards — slightly frosted vs production cards */
+.exp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  opacity: 0.88; /* intentionally dimmer than production cards */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Frosted top bar */
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--exp-color, var(--yellow)), transparent);
+  opacity: 0.6;
+}
+
+.exp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exp-card-icon {
+  width: 44px; height: 44px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+
+.exp-card-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  flex: 1;
+}
+
+.exp-card-desc {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Supported chips (hardware section) */
+.exp-supported {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exp-chip {
+  padding: 3px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* Progress bar */
+.exp-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.exp-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.exp-progress-track {
+  height: 4px;
+  background: var(--bg-elevated);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.exp-progress-fill {
+  height: 100%;
+  background: var(--exp-color, var(--yellow));
+  border-radius: 100px;
+  opacity: 0.7;
+  transition: width 0.8s var(--ease-out);
+}
+
+@media (max-width: 768px) {
+  .experimental-grid { grid-template-columns: 1fr; }
+}

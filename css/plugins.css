@@ -1,0 +1,125 @@
+/* ============================================================
+   ZERO-ASSIST — SKILLS MARKETPLACE
+   Part 8: App-store style cards · featured + secondary
+   ============================================================ */
+
+.plugins { background: var(--bg-base); }
+
+/* ---- 3-column featured grid ---- */
+.plugins-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  margin-bottom: 20px;
+}
+
+/* ---- Skill card ---- */
+.skill-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.skill-card:hover {
+  border-color: var(--accent-dim);
+  box-shadow: 0 8px 32px rgba(123,111,212,0.09);
+  transform: translateY(-2px);
+}
+
+/* Card top row: name + badge */
+.skill-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-name {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+/* Tag pills row */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.skill-tag-default { background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted); }
+.skill-tag-official { background: rgba(123,111,212,0.12); border: 1px solid rgba(123,111,212,0.25); color: var(--accent); }
+.skill-tag-featured { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.22); color: var(--yellow); }
+
+/* Description */
+.skill-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* Meta line */
+.skill-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  flex-wrap: wrap;
+}
+
+.skill-meta-dot { color: var(--border); }
+
+.skill-meta-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--yellow);
+}
+
+/* CTA */
+.skill-card-cta {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.skill-card-cta .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---- Secondary row (dimmed) ---- */
+.plugins-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--grid-gap);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.plugins-secondary .skill-card { transform: none !important; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .plugins-grid       { grid-template-columns: 1fr; }
+  .plugins-secondary  { grid-template-columns: 1fr; }
+}

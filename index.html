@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Geist font — preconnect for speed -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-mono/style.css" />
+
+  <!-- SEO -->
+  <title>Zero-Assist — Open Source Android AI Agent Platform</title>
+  <meta name="description" content="Turn any Android phone into an AI agent hub. Run autonomous agents 24/7. Connect any AI model. Reach them from Telegram, WhatsApp, or any device — from anywhere." />
+  <meta name="author" content="Tanmay Sonawane" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Zero-Assist — Android AI Agent Platform" />
+  <meta property="og:description" content="Open source platform to run autonomous AI agents 24/7 on your Android phone. No cloud server required." />
+  <meta property="og:url"         content="https://zero-assist.vercel.app" />
+  <!-- Twitter -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Zero-Assist — Android AI Agent Platform" />
+  <meta name="twitter:description" content="Open source platform to run autonomous AI agents 24/7 on your Android phone." />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230C0C10'/><circle cx='16' cy='16' r='7' fill='none' stroke='%237B6FD4' stroke-width='2.5'/><circle cx='16' cy='16' r='3' fill='%237B6FD4'/></svg>" />
+
+  <!-- ── CSS ─────────────────────────────────────────── -->
+  <!-- Consolidated Stylesheet (v2) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ①  NAV ─────────────────────────── Part 1 -->
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+
+      <!-- Logo + Running Pill -->
+      <a href="#hero" class="nav-logo">
+        <span class="nav-wordmark">Zero-Assist</span>
+        <span class="running-pill">
+          <span class="dot"></span>Running
+        </span>
+      </a>
+
+      <!-- Center links -->
+      <nav class="nav-links" aria-label="Site sections">
+        <a href="#features">Features</a>
+        <a href="#channels">Channels</a>
+        <a href="#agents">Agents</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <!-- Right: GitHub + Download -->
+      <div class="nav-cta">
+        <a href="https://github.com/Tanmay-1122/zero-assist" target="_blank" rel="noopener" class="nav-github">
+          <!-- GitHub icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.021C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://github.com/Tanmay-1122/zero-assist/releases" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          Download
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div><!-- /nav-inner -->
+
+    <!-- Mobile drawer -->
+    <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+      <a href="#features" class="nav-mobile-link">Features</a>
+      <a href="#channels" class="nav-mobile-link">Channels</a>
+      <a href="#agents"   class="nav-mobile-link">Agents</a>
+      <a href="#plugins"  class="nav-mobile-link">Plugins</a>
+      <a href="#faq"      class="nav-mobile-link">FAQ</a>
+      <div class="nav-mobile-cta">
+        <a href="https://github.com/Tanmay-1122/zero-assist/releases" target="_blank" rel="noopener" class="btn btn-primary">
+          Download on GitHub
+        </a>
+      </div>
+    </div>
+
+  </nav>
+
+  <!-- ②  HERO ────────────────────────── Part 2 -->
+  <section class="section hero" id="hero" aria-label="Hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- ── Left: Content ─────────────────────────────── -->
+        <div class="hero-content">
+
+          <!-- Eyebrow label -->
+          <div class="hero-eyebrow">
+            <span class="label-tag">Open Source Android Agent Platform</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="hero-title">
+            Turn Any Android Phone Into an <span>AI&nbsp;Agent Hub</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="hero-subtitle">
+            Run autonomous AI agents 24/7. Connect any model. Reach them from Telegram, WhatsApp, or any device — from anywhere.
+          </p>
+
+          <!-- CTA buttons -->
+          <div class="hero-ctas">
+            <a
+              href="https://github.com/Tanmay-1122/zero-assist/releases"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.021C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              Download on GitHub
+            </a>
+            <a href="#features" class="btn btn-ghost">See Features</a>
+          </div>
+
+          <!-- Proof stats -->
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-number">20+</span>
+              <span class="hero-stat-label">AI Providers</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-number">12+</span>
+              <span class="hero-stat-label">Channels</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-number">100%</span>
+              <span class="hero-stat-label">Open Source</span>
+            </div>
+          </div>
+
+        </div><!-- /hero-content -->
+
+        <!-- ── Right: Phone mockup ───────────────────────── -->
+        <div class="hero-visual">
+
+          <!-- Glow behind phone -->
+          <div class="hero-glow" aria-hidden="true"></div>
+
+          <!-- Phone frame -->
+          <div class="phone-frame">
+            <!-- Physical side buttons -->
+            <div class="phone-btn-right"   aria-hidden="true"></div>
+            <div class="phone-btn-vol-up"  aria-hidden="true"></div>
+            <div class="phone-btn-vol-dn"  aria-hidden="true"></div>
+
+             <!-- Screen -->
+            <div class="phone-screen">
+              <!-- Dynamic island / notch inside the screen -->
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <!-- Native-looking Status Bar -->
+              <div class="phone-status-bar" aria-hidden="true">
+                <span class="phone-time">9:41</span>
+                <div class="phone-icons">
+                  <!-- Signal icon -->
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                    <path d="M2 22h20V2z" opacity="0.3"/>
+                    <path d="M17 10L2 22h15z"/>
+                  </svg>
+                  <!-- Wifi icon -->
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                    <path d="M12 21l-12-12c4.4-4.4 11.6-4.4 16 0z" opacity="0.3"/>
+                    <path d="M12 21l-8-8c2.2-2.2 5.8-2.2 8 0z"/>
+                  </svg>
+                  <!-- Battery icon -->
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M17 5H3a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2zm1 9h2v-4h-2v4z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Gesture home indicator at the bottom -->
+              <div class="phone-home-indicator" aria-hidden="true"></div>
+
+              <!-- Glass reflection shine overlay -->
+              <div class="phone-reflection" aria-hidden="true"></div>
+
+              <!--
+                DROP YOUR SCREENSHOT HERE:
+                Save as: assets/screenshots/hero.png
+                Recommended: Agent Templates or home screen of the app
+              -->
+              <!-- Autoplay loop video with poster fallback -->
+              <video autoplay muted loop playsinline poster="assets/screenshots/hero.png" class="phone-screen-video">
+                <source src="assets/videos/hero-demo.mp4" type="video/mp4">
+              </video>
+              <!-- Fallback placeholder when screenshot/video not yet added -->
+              <div class="phone-screen-placeholder" style="display: none;">
+                <svg class="placeholder-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="#7B6FD4" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="3.5" fill="#7B6FD4"/>
+                </svg>
+                <p>Add screenshot to<br/>assets/screenshots/hero.png</p>
+              </div>
+            </div>
+          </div><!-- /phone-frame -->
+
+          <!-- Floating: Running pill (top-right) -->
+          <div class="phone-badge phone-badge-running" aria-hidden="true">
+            <span class="running-pill">
+              <span class="dot"></span>Running
+            </span>
+          </div>
+
+          <!-- Floating: Active agent card (bottom-left) -->
+          <div class="phone-badge phone-badge-agent" aria-hidden="true">
+            <div class="phone-badge-agent-row">
+              <span class="phone-badge-agent-emoji">🔍</span>
+              <span class="phone-badge-agent-name">Researcher</span>
+            </div>
+            <div class="phone-badge-agent-status">
+              <span class="phone-badge-agent-dot"></span>
+              executing task...
+            </div>
+          </div>
+
+        </div><!-- /hero-visual -->
+      </div><!-- /hero-grid -->
+
+      <!-- ── Live Agent Terminal ───────────────────────── -->
+      <div class="agent-terminal fade-in" aria-label="Live agent session demo">
+        <div class="at-header">
+          <div class="at-dots"><span></span><span></span><span></span></div>
+          <span class="at-title">zero-assist · researcher agent · pixel9pro</span>
+          <span class="running-pill"><span class="dot"></span>Live</span>
+        </div>
+        <div class="at-body">
+          <span class="at-line"><span class="at-prompt">$</span> <span class="at-cmd">agent run researcher --channel telegram</span></span>
+          <span class="at-line at-dim">Daemon ready · 3 agents active · 09:41 AM</span>
+          <span class="at-line at-kv"><span class="at-k">model  </span> <span class="at-v">gemini-1.5-pro</span></span>
+          <span class="at-line at-kv"><span class="at-k">channel</span> <span class="at-v">telegram://bot_researcher_xyz</span></span>
+          <span class="at-line at-kv"><span class="at-k">tools  </span> <span class="at-v">web_search, web_fetch, file_write</span></span>
+          <span class="at-separator">────────────────────────────────────────────────────────</span>
+          <span class="at-line at-step" data-step="0"><span class="at-bullet">◉</span> Message from Tanmay: <span class="at-str">"Research top AI papers today"</span></span>
+          <span class="at-line at-step" data-step="1"><span class="at-bullet">◉</span> web_search(<span class="at-str">"AI research papers June 2025"</span>) → 14 results</span>
+          <span class="at-line at-step" data-step="2"><span class="at-bullet">◉</span> web_fetch(arxiv.org) · 3 sources · 6,241 chars read</span>
+          <span class="at-line at-step" data-step="3"><span class="at-bullet">◉</span> Generating summary · 3,412 tokens · model thinking...</span>
+          <span class="at-line at-done" data-step="4"><span class="at-tick">✓</span> Response sent to Telegram · 4.1s total</span>
+          <span class="at-cursor"><span class="at-blink">_</span></span>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </section>
+
+  <!-- ③  THE PROBLEM ───────────────────── Part 3 (NEW) -->
+  <section class="section problem" id="problem" aria-label="The Obvious Question">
+    <div class="container">
+      <div class="problem-container fade-in">
+        <span class="label-tag problem-label">The Obvious Question</span>
+        <div class="problem-content">
+          <p class="problem-lead">
+            Your Android phone has a 2GHz processor, 8GB of RAM, and a permanent internet connection.
+          </p>
+          <p class="problem-lead">
+            It runs 24 hours a day. Even when you're asleep.
+          </p>
+          <h2 class="problem-question">
+            What's it doing right now?
+          </h2>
+          <div class="problem-list">
+            <span class="problem-item">Waiting for you to open an app.</span>
+            <span class="problem-item">Running in the background using 0% of its potential.</span>
+            <span class="problem-item">Sitting on your nightstand.</span>
+          </div>
+        </div>
+        <p class="problem-conclusion">
+          Zero-Assist gives it a job.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④  CORE CONCEPT ─────────────────── Part 4 -->
+  <section class="section concept" id="what" aria-label="What is Zero-Assist">
+    <div class="container">
+
+      <div class="concept-header section-header fade-in">
+        <span class="label-tag">What is Zero-Assist</span>
+        <h2 class="section-title">Your Phone. Your Server. Your Agents.</h2>
+        <p class="section-subtitle">Zero-Assist turns your Android phone into a persistent AI agent runtime. Connect any model, create specialized agents, and reach them through apps you already use — no cloud server needed.</p>
+      </div>
+
+      <div class="concept-cards">
+        <div class="concept-card fade-in">
+          <div class="concept-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
+          </div>
+          <h3 class="concept-card-title">Always-On Runtime</h3>
+          <p class="concept-card-desc">A background daemon keeps your agents running 24/7, even when the screen is off. Health monitoring, auto-restart, and scheduler built in.</p>
+        </div>
+        <div class="concept-card fade-in">
+          <div class="concept-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <h3 class="concept-card-title">Autonomous Agents</h3>
+          <p class="concept-card-desc">Create specialized agents that research, code, plan, and execute tasks on their own. Each with its own model, tools, memory, and personality.</p>
+        </div>
+        <div class="concept-card fade-in">
+          <div class="concept-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 1.13 2 2 0 014 .95h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <h3 class="concept-card-title">Access From Anywhere</h3>
+          <p class="concept-card-desc">Talk to your agents from Telegram, WhatsApp, Discord, or any device. Leave your phone at home — your agents are always a message away.</p>
+        </div>
+      </div>
+
+      <div class="concept-flow fade-in">
+        <p class="concept-flow-eyebrow">How it works</p>
+        <div class="flow-row">
+          <div class="flow-node"><div class="flow-node-box">📱</div><span class="flow-node-label">Your Phone</span></div>
+          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="flow-node"><div class="flow-node-box">🤖</div><span class="flow-node-label">AI Agents</span></div>
+          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="flow-node"><div class="flow-node-box">💬</div><span class="flow-node-label">Channels</span></div>
+          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="flow-node"><div class="flow-node-box">🌍</div><span class="flow-node-label">You, Anywhere</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤  FEATURES GRID ───────────────── Part 5 -->
+  <section class="section features" id="features" aria-label="Features">
+    <div class="container">
+      <div class="features-header section-header fade-in">
+        <span class="label-tag">Built-In</span>
+        <h2 class="section-title">Everything You Need. Nothing You Don't.</h2>
+        <p class="section-subtitle">Every feature ships in the APK. No paywalls, no add-ons, no cloud account required.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card fade-in">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="feature-card-title">Always-On Runtime</h3>
+          <p class="feature-card-desc">An Android foreground service and daemon keeps agents alive 24/7. Health monitoring, auto-restart, scheduler, and status tracking. Your phone never stops working.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3 class="feature-card-title">Multi-Provider AI</h3>
+          <p class="feature-card-desc">Connect OpenAI, Anthropic, Gemini, Groq, Ollama, LM Studio, OpenRouter and 15+ more. Switch models per agent. Full control over which brain each agent uses.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <h3 class="feature-card-title">Remote Access via Channels</h3>
+          <p class="feature-card-desc">Leave your phone at home. Access agents via Telegram, WhatsApp, Discord, Slack, Signal, Email and more. Your agents are always a message away.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="feature-card-title">Tools &amp; Skills</h3>
+          <p class="feature-card-desc">Web Search, Web Fetch, Composio integrations, HTTP requests, Shared Folder access, and a community Skills Marketplace. Agents that can actually do things.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <h3 class="feature-card-title">Voice Assistant</h3>
+          <p class="feature-card-desc">Offline Piper TTS. Multiple voice packs. Wake word support. Talk to your agents out loud, get spoken responses back. No cloud required.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="feature-card-title">Local-First &amp; Secure</h3>
+          <p class="feature-card-desc">Encrypted storage with SQLCipher. Your API keys, agents, and conversations stay on your device. Cloud backup is optional, never mandatory.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥  CHANNELS ────────────────────── Part 6 -->
+  <section class="section channels" id="channels" aria-label="Channels">
+    <div class="container">
+
+      <div class="channels-header section-header fade-in">
+        <span class="label-tag">Remote Access</span>
+        <h2 class="section-title">Talk to Your Agents From Wherever You Already Are</h2>
+        <p class="section-subtitle">Leave your phone at home. Your agents are reachable 24/7 through the apps you already use.</p>
+      </div>
+
+      <!-- Video block (NEW in v2) -->
+      <div class="video-wrapper fade-in">
+        <video id="demo-video" poster="assets/screenshots/telegram-poster.png">
+          <source src="assets/videos/telegram-demo.mp4" type="video/mp4">
+        </video>
+        <div class="video-poster">
+          <img src="assets/screenshots/telegram-poster.png" alt="Telegram demo poster">
+          <button class="play-btn" aria-label="Play demo">▶</button>
+        </div>
+      </div>
+
+      <!-- Primary 5 channels -->
+      <div class="channels-primary fade-in">
+        <div class="channel-badge-primary">
+          <img src="https://cdn.simpleicons.org/telegram/EEEEF5" alt="" aria-hidden="true" width="22" height="22">Telegram
+        </div>
+        <div class="channel-badge-primary">
+          <img src="https://cdn.simpleicons.org/whatsapp/EEEEF5" alt="" aria-hidden="true" width="22" height="22">WhatsApp
+        </div>
+        <div class="channel-badge-primary">
+          <img src="https://cdn.simpleicons.org/discord/EEEEF5" alt="" aria-hidden="true" width="22" height="22">Discord
+        </div>
+        <div class="channel-badge-primary">
+          <img src="https://cdn.simpleicons.org/slack/EEEEF5" alt="" aria-hidden="true" width="22" height="22">Slack
+        </div>
+        <div class="channel-badge-primary">
+          <img src="https://cdn.simpleicons.org/signal/EEEEF5" alt="" aria-hidden="true" width="22" height="22">Signal
+        </div>
+      </div>
+
+      <!-- Secondary channels -->
+      <div class="channels-secondary fade-in">
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/matrix/9494A8" alt="" aria-hidden="true">Matrix</div>
+        <div class="channel-badge-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email
+        </div>
+        <div class="channel-badge-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>IRC
+        </div>
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/mattermost/9494A8" alt="" aria-hidden="true">Mattermost</div>
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/lark/9494A8" alt="" aria-hidden="true">Lark</div>
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/line/9494A8" alt="" aria-hidden="true">LINE</div>
+        <div class="channel-badge-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>WATI
+        </div>
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/nextcloud/9494A8" alt="" aria-hidden="true">Nextcloud Talk</div>
+        <div class="channel-badge-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Feishu
+        </div>
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/dingtalk/9494A8" alt="" aria-hidden="true">DingTalk</div>
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/tencentqq/9494A8" alt="" aria-hidden="true">QQ</div>
+        <div class="channel-badge-sm"><img src="https://cdn.simpleicons.org/nostr/9494A8" alt="" aria-hidden="true">Nostr</div>
+        <div class="channel-badge-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>MQTT
+        </div>
+        <div class="channel-badge-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>ClawdTalk
+        </div>
+      </div>
+
+      <!-- Connection flow -->
+      <div class="channels-flow fade-in">
+        <p class="channels-flow-label">How a message reaches your agent</p>
+        <div class="channels-flow-row">
+          <div class="cf-node">
+            <div class="cf-node-box">💻 You</div>
+            <span class="cf-node-label">any device</span>
+          </div>
+          <div class="cf-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="cf-node">
+            <div class="cf-node-box"><img src="https://cdn.simpleicons.org/telegram/9494A8" width="15" height="15" alt="" aria-hidden="true"> Telegram</div>
+            <span class="cf-node-label">any channel</span>
+          </div>
+          <div class="cf-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="cf-node">
+            <div class="cf-node-box is-accent">📱 Zero-Assist</div>
+            <span class="cf-node-label">your phone</span>
+          </div>
+          <div class="cf-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="cf-node">
+            <div class="cf-node-box">🤖 Agent</div>
+            <span class="cf-node-label">runs locally</span>
+          </div>
+          <div class="cf-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="cf-node">
+            <div class="cf-node-box">✅ Response</div>
+            <span class="cf-node-label">back to you</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Callout -->
+      <div class="channels-callout fade-in">
+        <p class="channels-callout-headline">Your phone becomes a persistent AI endpoint.</p>
+        <p class="channels-callout-sub">No cloud server required. No VPS. No monthly infrastructure bill.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑦  AI PROVIDERS ────────────────── Part 7 -->
+  <section class="section providers" id="providers" aria-label="AI Providers">
+    <div class="container">
+      <div class="providers-header section-header fade-in">
+        <span class="label-tag">Model Agnostic</span>
+        <h2 class="section-title">Bring Any Model. Switch Anytime.</h2>
+        <p class="section-subtitle">Zero-Assist works with every major AI provider and local models. One app, every option.</p>
+      </div>
+    </div>
+
+    <!-- Marquee — full bleed, outside container -->
+    <div class="providers-marquee" aria-hidden="true">
+
+      <!-- Row 1 — scrolls left -->
+      <div class="marquee-track">
+        <div class="marquee-inner row-left">
+          <!-- Set A -->
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/openai/9494A8" alt="">OpenAI</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/anthropic/9494A8" alt="">Anthropic</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/googlegemini/9494A8" alt="">Google Gemini</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/groq/9494A8" alt="">Groq</span>
+          <span class="provider-badge">OpenRouter</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/ollama/9494A8" alt="">Ollama</span>
+          <span class="provider-badge">LM Studio</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/cohere/9494A8" alt="">Cohere</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/mistral/9494A8" alt="">Mistral</span>
+          <span class="provider-badge">Together AI</span>
+          <!-- Set B (duplicate) -->
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/openai/9494A8" alt="">OpenAI</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/anthropic/9494A8" alt="">Anthropic</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/googlegemini/9494A8" alt="">Google Gemini</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/groq/9494A8" alt="">Groq</span>
+          <span class="provider-badge">OpenRouter</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/ollama/9494A8" alt="">Ollama</span>
+          <span class="provider-badge">LM Studio</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/cohere/9494A8" alt="">Cohere</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/mistral/9494A8" alt="">Mistral</span>
+          <span class="provider-badge">Together AI</span>
+        </div>
+      </div>
+
+      <!-- Row 2 — scrolls right -->
+      <div class="marquee-track">
+        <div class="marquee-inner row-right">
+          <!-- Set A -->
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/huggingface/9494A8" alt="">Hugging Face</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/perplexity/9494A8" alt="">Perplexity</span>
+          <span class="provider-badge">Fireworks AI</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/github/9494A8" alt="">GitHub Copilot</span>
+          <span class="provider-badge">Venice</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/cloudflare/9494A8" alt="">Cloudflare AI</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/amazonaws/9494A8" alt="">Amazon Bedrock</span>
+          <span class="provider-badge">MiniMax</span>
+          <span class="provider-badge">GLM / Zhipu</span>
+          <span class="provider-badge">Moonshot / Kimi</span>
+          <span class="provider-badge">Novita AI</span>
+          <span class="provider-badge">Telnyx AI</span>
+          <!-- Set B (duplicate) -->
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/huggingface/9494A8" alt="">Hugging Face</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/perplexity/9494A8" alt="">Perplexity</span>
+          <span class="provider-badge">Fireworks AI</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/github/9494A8" alt="">GitHub Copilot</span>
+          <span class="provider-badge">Venice</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/cloudflare/9494A8" alt="">Cloudflare AI</span>
+          <span class="provider-badge"><img src="https://cdn.simpleicons.org/amazonaws/9494A8" alt="">Amazon Bedrock</span>
+          <span class="provider-badge">MiniMax</span>
+          <span class="provider-badge">GLM / Zhipu</span>
+          <span class="provider-badge">Moonshot / Kimi</span>
+          <span class="provider-badge">Novita AI</span>
+          <span class="provider-badge">Telnyx AI</span>
+        </div>
+      </div>
+
+    </div><!-- /providers-marquee -->
+
+    <div class="container">
+      <div class="providers-callouts fade-in">
+        <span class="providers-callout-pill"><span class="check">✓</span> Custom OpenAI-compatible endpoints</span>
+        <span class="providers-callout-pill"><span class="check">✓</span> Custom Anthropic-compatible endpoints</span>
+        <span class="providers-callout-pill"><span class="check">✓</span> Local models via Ollama &amp; LM Studio (free, offline)</span>
+      </div>
+      <!-- Free tier callout (NEW in v2) -->
+      <div class="providers-free-note fade-in">
+        Groq, OpenRouter, and several others have generous free tiers. You can run <span>Zero-Assist for free</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧  AGENT TEMPLATES ─────────────── Part 8 -->
+  <section class="section agents" id="agents" aria-label="Agent Templates">
+    <div class="container">
+      <div class="agents-header section-header fade-in">
+        <span class="label-tag">Built-In Templates</span>
+        <h2 class="section-title">Start With a Template. Make It Yours.</h2>
+        <p class="section-subtitle">Pre-configured agents for every use case. Or build from scratch with default settings.</p>
+      </div>
+
+      <!-- In-app live preview video block (NEW in v2) -->
+      <div class="agents-preview-video fade-in">
+        <video autoplay muted loop playsinline class="agents-video" poster="assets/screenshots/agent-templates-preview.png">
+          <source src="assets/videos/agent-templates.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="agents-grid">
+
+        <div class="agent-card fade-in" style="--agent-color:#F59E0B">
+          <div class="agent-card-header">
+            <span class="agent-emoji">👑</span>
+            <div class="agent-meta">
+              <div class="agent-name">Master</div>
+              <div class="agent-role">Orchestrator</div>
+            </div>
+          </div>
+          <p class="agent-desc">Orchestrates all other agents. Assigns tasks, monitors progress, and routes complex requests to the right specialist.</p>
+          <div class="agent-tags">
+            <span class="agent-tag">orchestrator</span>
+            <span class="agent-tag">supervisor</span>
+            <span class="agent-tag">router</span>
+          </div>
+          <div class="agent-stats">
+            <span class="agent-stat"><span class="agent-stat-key">Temp</span><span class="agent-stat-val">0.4</span></span>
+            <span class="agent-stat"><span class="agent-stat-key">Max Depth</span><span class="agent-stat-val">10</span></span>
+          </div>
+        </div>
+
+        <div class="agent-card fade-in" style="--agent-color:#22D3EE">
+          <div class="agent-card-header">
+            <span class="agent-emoji">🔍</span>
+            <div class="agent-meta">
+              <div class="agent-name">Researcher</div>
+              <div class="agent-role">Search & Data</div>
+            </div>
+          </div>
+          <p class="agent-desc">Searches the web, gathers information, and returns structured findings with source citations.</p>
+          <div class="agent-tags">
+            <span class="agent-tag">search</span>
+            <span class="agent-tag">data</span>
+            <span class="agent-tag">web</span>
+          </div>
+          <div class="agent-stats">
+            <span class="agent-stat"><span class="agent-stat-key">Temp</span><span class="agent-stat-val">0.3</span></span>
+            <span class="agent-stat"><span class="agent-stat-key">Max Depth</span><span class="agent-stat-val">5</span></span>
+          </div>
+        </div>
+
+        <div class="agent-card fade-in" style="--agent-color:#4ADE80">
+          <div class="agent-card-header">
+            <span class="agent-emoji">💻</span>
+            <div class="agent-meta">
+              <div class="agent-name">Coder</div>
+              <div class="agent-role">Code Generation</div>
+            </div>
+          </div>
+          <p class="agent-desc">Writes, reviews, and fixes code in any language. Reads context, proposes solutions, runs tests.</p>
+          <div class="agent-tags">
+            <span class="agent-tag">code</span>
+            <span class="agent-tag">debug</span>
+            <span class="agent-tag">build</span>
+          </div>
+          <div class="agent-stats">
+            <span class="agent-stat"><span class="agent-stat-key">Temp</span><span class="agent-stat-val">0.2</span></span>
+            <span class="agent-stat"><span class="agent-stat-key">Max Depth</span><span class="agent-stat-val">8</span></span>
+          </div>
+        </div>
+
+        <div class="agent-card fade-in" style="--agent-color:#FBBF24">
+          <div class="agent-card-header">
+            <span class="agent-emoji">📋</span>
+            <div class="agent-meta">
+              <div class="agent-name">Planner</div>
+              <div class="agent-role">Strategy</div>
+            </div>
+          </div>
+          <p class="agent-desc">Breaks down goals into structured action plans and timelines. Keeps complex projects on track.</p>
+          <div class="agent-tags">
+            <span class="agent-tag">plan</span>
+            <span class="agent-tag">strategy</span>
+            <span class="agent-tag">organize</span>
+          </div>
+          <div class="agent-stats">
+            <span class="agent-stat"><span class="agent-stat-key">Temp</span><span class="agent-stat-val">0.5</span></span>
+            <span class="agent-stat"><span class="agent-stat-key">Max Depth</span><span class="agent-stat-val">6</span></span>
+          </div>
+        </div>
+
+        <div class="agent-card fade-in" style="--agent-color:#F472B6">
+          <div class="agent-card-header">
+            <span class="agent-emoji">✍️</span>
+            <div class="agent-meta">
+              <div class="agent-name">Writer</div>
+              <div class="agent-role">Content</div>
+            </div>
+          </div>
+          <p class="agent-desc">Drafts, edits, and polishes any written content. From emails and blog posts to full documents.</p>
+          <div class="agent-tags">
+            <span class="agent-tag">content</span>
+            <span class="agent-tag">draft</span>
+            <span class="agent-tag">edit</span>
+          </div>
+          <div class="agent-stats">
+            <span class="agent-stat"><span class="agent-stat-key">Temp</span><span class="agent-stat-val">0.7</span></span>
+            <span class="agent-stat"><span class="agent-stat-key">Max Depth</span><span class="agent-stat-val">5</span></span>
+          </div>
+        </div>
+
+        <div class="agent-card fade-in" style="--agent-color:#A78BFA">
+          <div class="agent-card-header">
+            <span class="agent-emoji">📊</span>
+            <div class="agent-meta">
+              <div class="agent-name">Analyst</div>
+              <div class="agent-role">Data & Insights</div>
+            </div>
+          </div>
+          <p class="agent-desc">Analyzes data, identifies patterns, and generates actionable insights from raw information.</p>
+          <div class="agent-tags">
+            <span class="agent-tag">data</span>
+            <span class="agent-tag">insights</span>
+            <span class="agent-tag">analysis</span>
+          </div>
+          <div class="agent-stats">
+            <span class="agent-stat"><span class="agent-stat-key">Temp</span><span class="agent-stat-val">0.3</span></span>
+            <span class="agent-stat"><span class="agent-stat-key">Max Depth</span><span class="agent-stat-val">7</span></span>
+          </div>
+        </div>
+
+        <div class="agent-card fade-in" style="--agent-color:#F87171">
+          <div class="agent-card-header">
+            <span class="agent-emoji">⚡</span>
+            <div class="agent-meta">
+              <div class="agent-name">Executor</div>
+              <div class="agent-role">Task Runner</div>
+            </div>
+          </div>
+          <p class="agent-desc">Executes concrete tasks: file operations, API calls, code runs. Low temperature, high precision.</p>
+          <div class="agent-tags">
+            <span class="agent-tag">execute</span>
+            <span class="agent-tag">run</span>
+            <span class="agent-tag">action</span>
+          </div>
+          <div class="agent-stats">
+            <span class="agent-stat"><span class="agent-stat-key">Temp</span><span class="agent-stat-val">0.1</span></span>
+            <span class="agent-stat"><span class="agent-stat-key">Max Depth</span><span class="agent-stat-val">4</span></span>
+          </div>
+        </div>
+
+        <!-- Ghost: custom agent -->
+        <div class="agent-card-ghost fade-in">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Custom Agent — Start from scratch with default settings
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨  SKILLS MARKETPLACE ──────────── Part 9 -->
+  <section class="section plugins" id="plugins" aria-label="Skills Marketplace">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="label-tag">Marketplace</span>
+        <h2 class="section-title">Install Skills. Extend Anything.</h2>
+        <p class="section-subtitle">Official and community-built skills for every workflow. Install in one tap.</p>
+      </div>
+
+      <!-- Featured 3 -->
+      <div class="plugins-grid">
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-top">
+            <span class="skill-name">auto-coder</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag skill-tag-default">coding</span>
+            <span class="skill-tag skill-tag-official">Official</span>
+            <span class="skill-tag skill-tag-featured">Featured</span>
+          </div>
+          <p class="skill-desc">Autonomous code generation agent. Reads context, writes code, runs tests, and iterates until it passes.</p>
+          <div class="skill-meta">
+            <span>v0.3.0</span>
+            <span class="skill-meta-dot">·</span>
+            <span>zeroclaw-labs</span>
+            <span class="skill-meta-dot">·</span>
+            <span>2,841 installs</span>
+            <span class="skill-meta-dot">·</span>
+            <span class="skill-meta-stars">★ 142</span>
+          </div>
+          <div class="skill-card-cta">
+            <a href="https://github.com/Tanmay-1122/zero-assist" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Add to Zero-Assist</a>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-top">
+            <span class="skill-name">web-researcher</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag skill-tag-default">research</span>
+            <span class="skill-tag skill-tag-official">Official</span>
+          </div>
+          <p class="skill-desc">Deep web research with source citation. Summarizes findings privately and returns structured results.</p>
+          <div class="skill-meta">
+            <span>v0.2.1</span>
+            <span class="skill-meta-dot">·</span>
+            <span>zeroclaw-labs</span>
+            <span class="skill-meta-dot">·</span>
+            <span>1,923 installs</span>
+            <span class="skill-meta-dot">·</span>
+            <span class="skill-meta-stars">★ 98</span>
+          </div>
+          <div class="skill-card-cta">
+            <a href="https://github.com/Tanmay-1122/zero-assist" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Add to Zero-Assist</a>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-top">
+            <span class="skill-name">telegram-assistant</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag skill-tag-default">chat</span>
+            <span class="skill-tag skill-tag-official">Official</span>
+            <span class="skill-tag skill-tag-featured">Featured</span>
+          </div>
+          <p class="skill-desc">Full-featured Telegram bot skill with inline queries, media support, and conversation memory.</p>
+          <div class="skill-meta">
+            <span>v0.4.0</span>
+            <span class="skill-meta-dot">·</span>
+            <span>zeroclaw-labs</span>
+            <span class="skill-meta-dot">·</span>
+            <span>3,201 installs</span>
+            <span class="skill-meta-dot">·</span>
+            <span class="skill-meta-stars">★ 167</span>
+          </div>
+          <div class="skill-card-cta">
+            <a href="https://github.com/Tanmay-1122/zero-assist" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Add to Zero-Assist</a>
+          </div>
+        </div>
+
+      </div><!-- /plugins-grid -->
+
+      <!-- Secondary (dimmed) -->
+      <div class="plugins-secondary fade-in">
+        <div class="skill-card">
+          <div class="skill-card-top"><span class="skill-name">discord-moderator</span></div>
+          <div class="skill-tags"><span class="skill-tag skill-tag-default">community</span></div>
+          <p class="skill-desc">Auto-moderates Discord servers using AI to detect rule violations and manage members.</p>
+          <div class="skill-meta"><span>v0.1.0</span><span class="skill-meta-dot">·</span><span>community</span><span class="skill-meta-dot">·</span><span>891 installs</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-top"><span class="skill-name">code-reviewer</span></div>
+          <div class="skill-tags"><span class="skill-tag skill-tag-default">code</span></div>
+          <p class="skill-desc">Reviews pull requests, suggests improvements, checks for security issues and best practices.</p>
+          <div class="skill-meta"><span>v0.2.0</span><span class="skill-meta-dot">·</span><span>community</span><span class="skill-meta-dot">·</span><span>1,102 installs</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑩  VOICE ───────────────────────── Part 10 -->
+  <section class="section voice" id="voice" aria-label="Voice Assistant">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="label-tag">Voice Assistant</span>
+        <h2 class="section-title">Talk to Your Agents. Hear Them Back.</h2>
+        <p class="section-subtitle">Offline speech powered by Piper. No cloud. No subscription. Voice stays on your device.</p>
+      </div>
+
+      <div class="voice-grid">
+
+        <!-- Left: feature list -->
+        <div class="voice-features fade-in">
+          <div class="voice-feature">
+            <div class="voice-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg></div>
+            <div>
+              <div class="voice-feature-title">Offline TTS</div>
+              <p class="voice-feature-desc">Piper TTS runs entirely on-device. No network request, no latency, no data leaving your phone.</p>
+            </div>
+          </div>
+          <div class="voice-feature">
+            <div class="voice-feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+            <div>
+              <div class="voice-feature-title">Wake Word Support</div>
+              <p class="voice-feature-desc">Say a custom wake word to activate your agent hands-free, without touching the screen.</p>
+            </div>
+          </div>
+          <div class="voice-feature">
+            <div class="voice-feature-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <div>
+              <div class="voice-feature-title">Speech Modes</div>
+              <p class="voice-feature-desc">Choose between Auto, Fast, Balanced, and Quality modes depending on your use case and device speed.</p>
+            </div>
+          </div>
+          <div class="voice-feature">
+            <div class="voice-feature-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+            <div>
+              <div class="voice-feature-title">Custom Voice Packs</div>
+              <p class="voice-feature-desc">Import any Piper-compatible voice model. Mix and match voices per agent or conversation type.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: voice pack cards -->
+        <div class="voice-packs fade-in">
+          <div class="voice-pack">
+            <div class="voice-pack-waveform"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg></div>
+            <div class="voice-pack-info">
+              <div class="voice-pack-name">Calm Guide</div>
+              <div class="voice-pack-meta">Calm · en-US · 72MB</div>
+              <div class="voice-pack-desc">Soft, steady assistant voice for short replies and notifications.</div>
+            </div>
+            <div class="voice-pack-download"><span class="btn btn-ghost btn-sm">Download</span></div>
+          </div>
+          <div class="voice-pack">
+            <div class="voice-pack-waveform"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg></div>
+            <div class="voice-pack-info">
+              <div class="voice-pack-name">Clear Operator</div>
+              <div class="voice-pack-meta">Clear · en-US · 96MB</div>
+              <div class="voice-pack-desc">Crisp voice for calls, reminders, and action confirmations.</div>
+            </div>
+            <div class="voice-pack-download"><span class="btn btn-ghost btn-sm">Download</span></div>
+          </div>
+          <div class="voice-pack">
+            <div class="voice-pack-waveform"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg></div>
+            <div class="voice-pack-info">
+              <div class="voice-pack-name">Warm Companion</div>
+              <div class="voice-pack-meta">Warm · en-GB · 118MB</div>
+              <div class="voice-pack-desc">Friendly voice for longer assistant responses and conversations.</div>
+            </div>
+            <div class="voice-pack-download"><span class="btn btn-ghost btn-sm">Download</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑪  EXPERIMENTAL ────────────────── Part 11 -->
+  <section class="section experimental" id="experimental" aria-label="Experimental Features">
+    <div class="container">
+      <div class="experimental-header section-header fade-in">
+        <span class="label-tag">What's Coming</span>
+        <h2 class="section-title">Pushing Further</h2>
+        <p class="section-subtitle">Some features are still in development. We're building them in the open.</p>
+      </div>
+
+      <div class="experimental-grid">
+
+        <div class="exp-card fade-in" style="--exp-color: var(--yellow)">
+          <div class="exp-card-top">
+            <div class="exp-card-icon">👁️</div>
+            <h3 class="exp-card-title">Vision</h3>
+            <span class="badge badge-yellow">Experimental</span>
+          </div>
+          <p class="exp-card-desc">Image understanding and camera-based AI capabilities. Agents that can see and interpret the world around them.</p>
+          <div class="exp-progress-wrap">
+            <div class="exp-progress-label"><span>Development progress</span><span>60%</span></div>
+            <div class="exp-progress-track"><div class="exp-progress-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+
+        <div class="exp-card fade-in" style="--exp-color: var(--red)">
+          <div class="exp-card-top">
+            <div class="exp-card-icon">🔌</div>
+            <h3 class="exp-card-title">Hardware Control</h3>
+            <span class="badge badge-red">Beta</span>
+          </div>
+          <p class="exp-card-desc">Connect Raspberry Pi, Arduino, and ESP32. AI agents that interact with the physical world through GPIO and serial.</p>
+          <div class="exp-supported">
+            <span class="exp-chip">Raspberry Pi</span>
+            <span class="exp-chip">Pi Pico</span>
+            <span class="exp-chip">Arduino</span>
+            <span class="exp-chip">ESP32</span>
+          </div>
+          <div class="exp-progress-wrap">
+            <div class="exp-progress-label"><span>Development progress</span><span>40%</span></div>
+            <div class="exp-progress-track"><div class="exp-progress-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="experimental-note">We only ship what works. These aren't promises — they're <span>progress</span>.</p>
+    </div>
+  </section>
+
+  <!-- ⑫  OPEN SOURCE CTA ─────────────── Part 12 -->
+  <section class="section opensource" id="opensource" aria-label="Open Source">
+    <div class="container">
+      <div class="fade-in">
+        <span class="label-tag" style="margin-bottom:20px;display:inline-flex">Open Source</span>
+        <h2 class="section-title" style="font-size:var(--text-4xl);margin-bottom:18px">Built in the Open. Owned by You.</h2>
+        <p class="section-subtitle">Zero-Assist is 100% open source. Your data stays on your device. No subscriptions. No lock-in. Fork it, extend it, make it yours.</p>
+      </div>
+
+      <div class="os-pills fade-in">
+        <span class="os-pill">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Apache 2.0 License
+        </span>
+        <span class="os-pill">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Built by Tanmay Sonawane
+        </span>
+        <span class="os-pill">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Available on GitHub
+        </span>
+      </div>
+
+      <div class="os-ctas fade-in">
+        <a href="https://github.com/Tanmay-1122/zero-assist" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+          View on GitHub →
+        </a>
+        <a href="#" class="os-secondary-link">Read the Docs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑬  FAQ ─────────────────────────── Part 13 -->
+  <section class="section faq" id="faq" aria-label="FAQ">
+    <div class="container">
+      <div class="faq-header section-header fade-in">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list fade-in">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Is Zero-Assist free?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">Yes. Completely free and open source under Apache 2.0. You only pay for the AI provider API keys you choose to use — and local models like Ollama are completely free too.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Does it need a server or cloud account?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">No. Your Android phone is the server. Zero-Assist runs a local daemon directly on the device. No VPS, no cloud subscription, no always-on machine required.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Which Android versions are supported?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">Android 8.0 (Oreo) and above. The app is optimized for modern Android versions but maintains broad compatibility.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can I use free or local AI models?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">Absolutely. Ollama and LM Studio let you run models completely free and offline. You can also use free tiers from OpenRouter, Groq, and others without spending anything.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How do channels work?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">You connect a messaging account (like a Telegram bot) to an agent. Messages sent to that bot go directly to the agent running on your phone. Responses come back through the same channel — no relay server involved.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Is my data private?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">Yes. All data — conversations, API keys, agent configurations — is stored locally on your device using encrypted storage (SQLCipher). Cloud backup is optional and never automatic.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can I run multiple agents at the same time?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">Yes. The runtime supports multiple concurrent agents, each with their own model, tools, memory, and channels. The Master agent can even orchestrate them automatically.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How is this different from ChatGPT or other AI apps?
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">Other AI apps are chat interfaces. Zero-Assist is an agent runtime. Your agents can run tasks autonomously, use tools, access files, and be reached through any messaging app — without you needing to open the app at all.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑭  FOOTER ──────────────────────── Part 14 -->
+  <footer id="footer" aria-label="Footer">
+    <div class="container">
+      <div class="footer-top">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo">
+            <span class="footer-wordmark">Zero-Assist</span>
+            <span class="running-pill"><span class="dot"></span>Running</span>
+          </a>
+          <p class="footer-tagline">The Open-Source Android AI Agent Platform</p>
+        </div>
+
+        <!-- Link columns -->
+        <div class="footer-links">
+          <div>
+            <div class="footer-col-title">Product</div>
+            <div class="footer-col-links">
+              <a href="#features">Features</a>
+              <a href="#channels">Channels</a>
+              <a href="#agents">Agent Templates</a>
+              <a href="#plugins">Skills Marketplace</a>
+              <a href="#voice">Voice</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Coming Soon</div>
+            <div class="footer-col-links">
+              <a href="#experimental">Vision</a>
+              <a href="#experimental">Hardware Control</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Resources</div>
+            <div class="footer-col-links">
+              <a href="https://github.com/Tanmay-1122/zero-assist" target="_blank" rel="noopener">GitHub</a>
+              <a href="#">Documentation</a>
+              <a href="https://github.com/Tanmay-1122/zero-assist/issues" target="_blank" rel="noopener">Report an Issue</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Legal</div>
+            <div class="footer-col-links">
+              <a href="https://github.com/Tanmay-1122/zero-assist/blob/main/LICENSE" target="_blank" rel="noopener">Apache 2.0 License</a>
+              <a href="#">Privacy</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /footer-top -->
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <p class="footer-bottom-text">
+          Built with &lt;/&gt; by <a href="https://github.com/Tanmay-1122" target="_blank" rel="noopener">Tanmay Sonawane</a> · 2024 · Zero-Assist
+        </p>
+        <div class="footer-bottom-badge">
+          <span class="running-pill"><span class="dot"></span>Running</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── JS ──────────────────────────── Part 15 -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

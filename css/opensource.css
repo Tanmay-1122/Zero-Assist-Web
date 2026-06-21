@@ -1,0 +1,98 @@
+/* ============================================================
+   ZERO-ASSIST — OPEN SOURCE CTA
+   Part 11: Confident statement · purple glow · centered
+   ============================================================ */
+
+.opensource {
+  background: var(--bg-base);
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Radial glow behind content */
+.opensource::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(ellipse, rgba(123,111,212,0.14) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.opensource .container { position: relative; z-index: 1; }
+
+.opensource .section-title {
+  font-size: var(--text-4xl);
+  margin-bottom: 18px;
+}
+
+.opensource .section-subtitle {
+  font-size: var(--text-lg);
+  max-width: 520px;
+  margin: 0 auto 48px;
+}
+
+/* Stats pills row */
+.os-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.os-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.os-pill svg {
+  width: 14px; height: 14px;
+  stroke: var(--accent); fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* CTAs */
+.os-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.os-ctas .btn-primary {
+  padding: 14px 32px;
+  font-size: var(--text-base);
+  border-radius: 10px;
+  gap: 9px;
+}
+
+.os-ctas .btn-primary svg { width: 16px; height: 16px; }
+
+.os-secondary-link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.os-secondary-link:hover { color: var(--text-primary); }
+
+@media (max-width: 640px) {
+  .opensource .section-title { font-size: var(--text-3xl); }
+}

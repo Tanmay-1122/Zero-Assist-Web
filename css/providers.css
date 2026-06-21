@@ -1,0 +1,110 @@
+/* ============================================================
+   ZERO-ASSIST — AI PROVIDERS
+   Part 6: Infinite scroll marquee · two rows
+   ============================================================ */
+
+.providers { background: var(--bg-base); }
+.providers-header { text-align: center; }
+.providers-header .section-subtitle { margin: 0 auto; }
+
+/* ---- Marquee wrapper ---- */
+.providers-marquee {
+  margin: 0 -24px; /* bleed past container */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Fade edges */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Inner row — content duplicated for seamless loop */
+.marquee-inner {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.marquee-inner.row-left  { animation: marquee-left  38s linear infinite; }
+.marquee-inner.row-right { animation: marquee-right 38s linear infinite; }
+
+/* Pause on hover of entire track */
+.marquee-track:hover .marquee-inner { animation-play-state: paused; }
+
+@keyframes marquee-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ---- Provider badge ---- */
+.provider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: default;
+}
+
+.provider-badge:hover {
+  border-color: var(--accent-dim);
+  color: var(--text-primary);
+}
+
+.provider-badge img {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.provider-badge:hover img { opacity: 1; }
+
+/* ---- Callout pills ---- */
+.providers-callouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.providers-callout-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.providers-callout-pill .check {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+}

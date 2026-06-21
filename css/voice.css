@@ -1,0 +1,117 @@
+/* ============================================================
+   ZERO-ASSIST — VOICE
+   Part 9: Two-column · feature list · voice pack cards
+   ============================================================ */
+
+.voice {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.voice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* Left column */
+.voice-features { display: flex; flex-direction: column; gap: 28px; }
+
+.voice-feature {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.voice-feature-icon {
+  width: 38px; height: 38px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(123,111,212,0.2);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.voice-feature-icon svg {
+  width: 18px; height: 18px;
+  stroke: currentColor; fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.voice-feature-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.voice-feature-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* Right column: voice pack cards */
+.voice-packs { display: flex; flex-direction: column; gap: 12px; }
+
+.voice-pack {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.voice-pack:hover { border-color: var(--accent-dim); }
+
+.voice-pack-waveform {
+  width: 40px; height: 40px;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.voice-pack-waveform svg {
+  width: 20px; height: 20px;
+  stroke: currentColor; fill: none;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.voice-pack-info { flex: 1; }
+
+.voice-pack-name {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.voice-pack-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: 5px;
+}
+
+.voice-pack-desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.voice-pack-download {
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .voice-grid { grid-template-columns: 1fr; gap: 48px; }
+}

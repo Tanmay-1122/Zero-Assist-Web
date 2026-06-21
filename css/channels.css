@@ -1,0 +1,209 @@
+/* ============================================================
+   ZERO-ASSIST — CHANNELS
+   Part 5: Most important section · badges · flow · callout
+   ============================================================ */
+
+.channels {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.channels-header { text-align: center; }
+.channels-header .section-subtitle { margin: 0 auto; }
+
+/* ---- Primary 5 channels — larger, prominent ---- */
+.channels-primary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.channel-badge-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  cursor: default;
+}
+
+.channel-badge-primary:hover {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 3px var(--accent-glow), 0 4px 16px rgba(0,0,0,0.2);
+  transform: translateY(-1px);
+}
+
+.channel-badge-primary img {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* ---- Secondary channels — smaller grid ---- */
+.channels-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 72px;
+}
+
+.channel-badge-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: border-color 0.18s ease, color 0.18s ease;
+  cursor: default;
+}
+
+.channel-badge-sm:hover {
+  border-color: var(--accent-dim);
+  color: var(--text-primary);
+}
+
+.channel-badge-sm img,
+.channel-badge-sm svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.channel-badge-sm:hover img,
+.channel-badge-sm:hover svg { opacity: 1; }
+
+/* ---- Connection flow ---- */
+.channels-flow {
+  margin-bottom: 48px;
+}
+
+.channels-flow-label {
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.channels-flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+}
+
+.cf-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cf-node-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: border-color 0.2s ease;
+}
+
+.cf-node-box.is-accent {
+  background: var(--accent-glow);
+  border-color: rgba(123, 111, 212, 0.35);
+  color: var(--text-primary);
+}
+
+.cf-node-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.cf-arrow {
+  flex-shrink: 0;
+  padding: 0 6px;
+  padding-bottom: 24px;
+  color: var(--text-muted);
+}
+
+.cf-arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Callout box ---- */
+.channels-callout {
+  background: var(--accent-glow);
+  border: 1px solid rgba(123, 111, 212, 0.25);
+  border-radius: 14px;
+  padding: 36px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.channels-callout::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 150px;
+  background: radial-gradient(ellipse, rgba(123,111,212,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.channels-callout-headline {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+}
+
+.channels-callout-sub {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .channels-callout { padding: 28px 24px; }
+  .channels-callout-headline { font-size: var(--text-lg); }
+  .channels-flow-row { justify-content: flex-start; }
+}

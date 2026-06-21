@@ -1,0 +1,585 @@
+/* ============================================================
+   ZERO-ASSIST — HERO
+   Part 2: Full-viewport · two-column · phone mockup · stats
+   ============================================================ */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 100px; /* top accounts for fixed 60px nav */
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Dot grid background ---- */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #1F1F2E 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.65;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---- Gradient fade at bottom (blends into next section) ---- */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, transparent, var(--bg-base));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- Two-column grid ---- */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  gap: 64px;
+  align-items: center;
+}
+
+/* ============================================================
+   LEFT COLUMN — Content
+   ============================================================ */
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+
+  /* Two-tone: "Any Android Phone" gets a dim accent */
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, #A78BFA 0%, #7B6FD4 50%, #6366F1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: var(--accent); /* Fallback */
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.72;
+  max-width: 500px;
+  margin-bottom: 44px;
+}
+
+/* ---- CTA buttons ---- */
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.hero-ctas .btn-primary {
+  padding: 13px 26px;
+  font-size: var(--text-base);
+  border-radius: 10px;
+  gap: 9px;
+}
+
+.hero-ctas .btn-primary svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.hero-ctas .btn-ghost {
+  padding: 13px 26px;
+  font-size: var(--text-base);
+  border-radius: 10px;
+}
+
+/* ---- Stats row ---- */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hero-stat-number {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.hero-stat-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero-stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   RIGHT COLUMN — Phone mockup
+   ============================================================ */
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 0;
+}
+
+/* Purple glow behind the phone */
+.hero-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(
+    circle,
+    rgba(123, 111, 212, 0.22) 0%,
+    rgba(123, 111, 212, 0.08) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Phone outer frame ---- */
+.phone-frame {
+  position: relative;
+  width: 260px;
+  background: #08080C;
+  border: 2.2px solid #28283C;
+  border-radius: 44px;
+  padding: 10px; /* Uniform bezel size all around */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 30px 80px rgba(0, 0, 0, 0.8),
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+/* Dynamic island / notch inside the screen */
+.phone-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76px;
+  height: 18px;
+  background: #000000;
+  border-radius: 100px;
+  z-index: 10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.phone-notch::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #111122;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Screen container */
+.phone-screen {
+  border-radius: 34px;
+  overflow: hidden;
+  aspect-ratio: 9 / 19.5;
+  background: #080810;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Status Bar */
+.phone-status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 9;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 100%);
+}
+
+.phone-status-bar .phone-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.95;
+}
+
+.phone-status-bar svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Gesture home indicator */
+.phone-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Glass reflection shine overlay */
+.phone-reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    transparent 41%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 8;
+  border-radius: inherit;
+}
+
+/* Crop screenshot: hide top status bar and bottom nav bar from raw screen captures */
+.phone-screen img {
+  position: absolute;
+  top: -6.5%;
+  left: 0;
+  width: 100%;
+  height: 114.5%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  z-index: 1;
+}
+
+/* Subtle bottom fade to blend screenshot into screen bottom */
+.phone-screen::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, rgba(8, 8, 16, 0.7));
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 0 0 34px 34px;
+}
+
+/* Placeholder — shown only when image fails to load */
+.phone-screen-placeholder {
+  display: none; /* hidden by default; shown via onerror */
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(160deg, #0E0E1A 0%, #111122 100%);
+  padding: 24px;
+}
+
+.phone-screen-placeholder .placeholder-icon {
+  opacity: 0.5;
+}
+
+.phone-screen-placeholder p {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Physical side buttons */
+.phone-btn-right {
+  position: absolute;
+  right: -3px;
+  top: 90px;
+  width: 3px;
+  height: 52px;
+  background: #222232;
+  border-radius: 0 3px 3px 0;
+}
+
+.phone-btn-vol-up,
+.phone-btn-vol-dn {
+  position: absolute;
+  left: -3px;
+  width: 3px;
+  background: #222232;
+  border-radius: 3px 0 0 3px;
+}
+
+.phone-btn-vol-up { top: 76px;  height: 36px; }
+.phone-btn-vol-dn { top: 122px; height: 36px; }
+
+/* ---- Floating badges ---- */
+.phone-badge {
+  position: absolute;
+  z-index: 5;
+}
+
+/* Running pill — top-right corner of phone with floating effect */
+.phone-badge-running {
+  top: 20px;
+  right: -24px;
+  animation: float-badge 6s ease-in-out infinite;
+}
+
+/* Agent status card — bottom-left with delayed floating effect */
+.phone-badge-agent {
+  bottom: 52px;
+  left: -84px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 148px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  animation: float-badge-delayed 6s ease-in-out infinite;
+}
+
+.phone-badge-agent-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.phone-badge-agent-emoji {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.phone-badge-agent-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.phone-badge-agent-status {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 2px;
+}
+
+.phone-badge-agent-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+/* Eyebrow tag overlay for hero only */
+.hero-eyebrow .label-tag {
+  background: rgba(123, 111, 212, 0.08);
+  border: 1px solid rgba(123, 111, 212, 0.25);
+  color: #A78BFA;
+  box-shadow: 0 0 16px rgba(123, 111, 212, 0.05);
+}
+
+/* Floating Animations */
+@keyframes float-badge {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes float-badge-delayed {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+  100% { transform: translateY(0); }
+}
+
+/* ============================================================
+   LOAD ANIMATIONS
+   One-shot on page load — no JS needed
+   ============================================================ */
+
+/* Left column — children stagger up */
+.hero-eyebrow,
+.hero-title,
+.hero-subtitle,
+.hero-ctas,
+.hero-stats {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: hero-rise 0.75s var(--ease-out) forwards;
+}
+
+.hero-eyebrow  { animation-delay: 0.05s; }
+.hero-title    { animation-delay: 0.15s; }
+.hero-subtitle { animation-delay: 0.27s; }
+.hero-ctas     { animation-delay: 0.38s; }
+.hero-stats    { animation-delay: 0.50s; }
+
+/* Right column — phone rises */
+.hero-visual {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: hero-rise 0.9s var(--ease-out) 0.2s forwards;
+}
+
+@keyframes hero-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .hero-title {
+    font-size: var(--text-5xl);
+  }
+
+  .phone-frame {
+    width: 225px;
+  }
+
+  .phone-badge-agent {
+    left: -68px;
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 100px 0 72px;
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 52px;
+    text-align: center;
+  }
+
+  /* Phone above copy on mobile */
+  .hero-visual { order: -1; }
+
+  .hero-title {
+    font-size: var(--text-4xl);
+    letter-spacing: -0.025em;
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-base);
+    max-width: 100%;
+  }
+
+  .hero-eyebrow,
+  .hero-ctas,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .phone-frame {
+    width: 205px;
+  }
+
+  .phone-badge-agent { display: none; }
+
+  .phone-badge-running {
+    top: 16px;
+    right: -14px;
+  }
+
+  .hero-glow {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: var(--text-3xl);
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

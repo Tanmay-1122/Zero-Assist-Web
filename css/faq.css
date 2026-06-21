@@ -1,0 +1,74 @@
+/* ============================================================
+   ZERO-ASSIST — FAQ
+   Part 12: Accordion · smooth height transition
+   ============================================================ */
+
+.faq { background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
+.faq-header { text-align: center; }
+
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-item:first-child { border-top: 1px solid var(--border-subtle); }
+
+/* Question button */
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.15s ease;
+}
+
+.faq-question:hover { color: var(--accent); }
+.faq-item.open .faq-question { color: var(--accent); }
+
+/* Chevron icon */
+.faq-chevron {
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  stroke: currentColor; fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+/* Answer — height-based collapse via max-height trick */
+.faq-answer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s var(--ease-out);
+}
+
+.faq-item.open .faq-answer { max-height: 400px; }
+
+.faq-answer-inner {
+  padding: 0 0 22px;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .faq-question { font-size: var(--text-sm); }
+}
